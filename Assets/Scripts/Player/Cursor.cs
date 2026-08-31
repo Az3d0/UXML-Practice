@@ -1,17 +1,34 @@
+using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
 
+[RequireComponent(typeof(SpriteRenderer))]
 public class Cursor : MonoBehaviour
 {
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [SerializeField] private Sprite m_cursorSprite;
+    private SpriteRenderer m_renderer;
+    private InputSystem_Actions m_inputSystem;
+    private Vector2 m_cursorPosition;
+
+    [SerializeField] private InputHandler m_InputHandler;
+
+    private void OnEnable()
+    {
+        m_renderer = GetComponent(typeof(SpriteRenderer)) as SpriteRenderer;
+        m_renderer.sprite = m_cursorSprite;
+    }
     void Start()
     {
-        
+        m_InputHandler.m_inputActions.Player.Look.performed += OnCursorMove;
     }
 
-    // Update is called once per frame
-    void Update()
+    private void OnCursorMove(InputAction.CallbackContext context)
     {
-        
+        m_cursorPosition = context.ReadValue<Vector2>();
+
+        Vector3 adjustedCursorPosition = new Vector3(m_cursorPosition.x, m_cursorPosition.y, 1);
+
+        transform.position = Camera.main.ScreenToWorldPoint(adjustedCursorPosition);
     }
 }
