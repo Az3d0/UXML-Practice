@@ -41,41 +41,36 @@ public class Interaction : MonoBehaviour
 
     void InteractionDetector()
     {
-        m_ray = new Ray(m_camera.transform.position, m_camera.transform.forward);
+        RaycastHit2D hitinfo = Physics2D.Raycast(m_cursor.transform.position, Vector2.zero);
 
-        if (Physics.Raycast(m_ray, out RaycastHit hitInfo, m_rayLength))
+        if (!hitinfo) return;
+
+        //if found
+        if (hitinfo.collider.TryGetComponent(out Interactable interactable))
         {
-            if (hitInfo.collider.gameObject != m_targetedInteractableGO)
-            {
-                //invoke OnTargetCancelled on the previously targeted object before it gets overriden
-                if (m_targetedInteractable != null) m_targetedInteractable.OnTargetCancelled();
-
-                if (hitInfo.collider.TryGetComponent(out Interactable interactable))
-                {
-                    //assign currently targeted interactable
-                    m_targetedInteractable = interactable;
-                    m_targetedInteractableGO = hitInfo.collider.gameObject;
-
-                    //invoke script 
-                    interactable.OnTargeted();
-                    //ObjectDetected.Invoke(hitInfo);
-                }
-                else
-                {
-                    //assign null to currently target interactable
-                    m_targetedInteractableGO = null;
-                    m_targetedInteractable = null;
-                }
-            }
-        }
-        else
-        {
-            //invoke OnTargetCancelled on the previously targeted object before it gets overriden
+            
             if (m_targetedInteractable != null)
             {
                 m_targetedInteractable.OnTargetCancelled();
             }
 
+            //assign currently targeted interactable
+            m_targetedInteractable = interactable;
+            m_targetedInteractableGO = hitinfo.collider.gameObject;
+
+            //invoke script 
+            interactable.OnTargeted();
+            //ObjectDetected.Invoke(hitInfo);
+
+
+        }
+        else
+        {
+            //trigger cancel if applicable
+            if(m_targetedInteractable != null)
+            {
+                m_targetedInteractable.OnTargetCancelled();
+            }
             //assign null to currently target interactable
             m_targetedInteractableGO = null;
             m_targetedInteractable = null;
