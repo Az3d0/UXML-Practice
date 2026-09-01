@@ -1,4 +1,6 @@
 ﻿<Solution>
-  <Project Path="Project.Interaction.csproj" />
   <Project Path="Project.Player.csproj" />
+  <Project Path="Project.Interaction.csproj" />
+  <Project Path="Project.Managers.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
 </Solution>

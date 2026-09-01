@@ -24,33 +24,37 @@ public class PlayerManager : MonoBehaviour
 
     }
 
-    public void TryUpdatePlayer(object obj)
-    {
-        if (obj.GetType() == typeof(GameObject))
-        {
-            if (((GameObject)obj).TryGetComponent(out InputHandler inputHandler))
-            {
-                if (m_enabledPlayer != null)
-                {
-                    m_dormantPlayer = m_enabledPlayer;
-                    m_enabledPlayer.GetComponent<InputHandler>().EnablePlayerInput(false);
-                }
+    /// <summary>
+    /// /Not needed for now
+    /// </summary>
 
-                m_enabledPlayer = inputHandler.gameObject;
-                inputHandler.EnablePlayerInput(true);
-                Debug.Log($"New player enabled: {m_enabledPlayer.name}");
+    //public void TryUpdatePlayer(object obj)
+    //{
+    //    if (obj.GetType() == typeof(GameObject))
+    //    {
+    //        if (((GameObject)obj).TryGetComponent(out InputHandler inputHandler))
+    //        {
+    //            if (m_enabledPlayer != null)
+    //            {
+    //                m_dormantPlayer = m_enabledPlayer;
+    //                m_enabledPlayer.GetComponent<InputHandler>().EnablePlayerInput(false);
+    //            }
 
-            }
-            else
-            {
-                Debug.LogWarning("TryUpdatePlayer failed: no InputHandler component attached to GameObject");
-            }
-        }
-        else
-        {
-            Debug.LogWarning("TryUpdatePlayer failed: no relevant data parsed");
-        }
-    }
+    //            m_enabledPlayer = inputHandler.gameObject;
+    //            inputHandler.EnablePlayerInput(true);
+    //            Debug.Log($"New player enabled: {m_enabledPlayer.name}");
+
+    //        }
+    //        else
+    //        {
+    //            Debug.LogWarning("TryUpdatePlayer failed: no InputHandler component attached to GameObject");
+    //        }
+    //    }
+    //    else
+    //    {
+    //        Debug.LogWarning("TryUpdatePlayer failed: no relevant data parsed");
+    //    }
+    //}
     public void ResetDefaultPlayer()
     {
         if (m_defaultPlayer == null)
@@ -59,7 +63,7 @@ public class PlayerManager : MonoBehaviour
             return;
         }
 
-        TryUpdatePlayer(m_defaultPlayer);
+        //TryUpdatePlayer(m_defaultPlayer);
     }
 
     public void TryEnableDormantPlayer()
@@ -70,6 +74,6 @@ public class PlayerManager : MonoBehaviour
             return;
         }
 
-        TryUpdatePlayer(m_dormantPlayer);
+        //TryUpdatePlayer(m_dormantPlayer);
     }
 }
