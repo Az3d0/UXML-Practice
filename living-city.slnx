@@ -1,0 +1,4 @@
+﻿<Solution>
+  <Project Path="Project.Interaction.csproj" />
+  <Project Path="Project.Player.csproj" />
+</Solution>
