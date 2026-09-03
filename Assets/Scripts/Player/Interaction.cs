@@ -15,7 +15,9 @@ public class Interaction : MonoBehaviour
     [SerializeField] private InputManager m_inputManager;
 
     [SerializeField] private CinemachineCamera m_camera;
-    [SerializeField] private GameObject m_cursor;
+
+    private Cursor m_cursor;
+    [SerializeField] private GameObject m_cursorGO;
 
     [SerializeField] private float m_rayLength = 3f;
 
@@ -41,8 +43,7 @@ public class Interaction : MonoBehaviour
 
     void InteractionDetector()
     {
-        RaycastHit2D hitinfo = Physics2D.Raycast(m_cursor.transform.position, Vector2.zero);
-
+        RaycastHit2D hitinfo = Physics2D.Raycast(m_cursorGO.transform.position, Vector2.zero);
         if (!hitinfo) return;
 
         //if found
@@ -60,6 +61,11 @@ public class Interaction : MonoBehaviour
 
             //invoke script 
             interactable.OnTargeted();
+
+            if (m_cursorGO.TryGetComponent<Cursor>(out Cursor cursor))
+            {
+                cursor.UpdateCursorState(Cursor.ClickState.Hover);
+            }
             //ObjectDetected.Invoke(hitInfo);
 
 
