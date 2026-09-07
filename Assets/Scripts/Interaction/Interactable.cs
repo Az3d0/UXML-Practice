@@ -4,9 +4,9 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.EventSystems;
 
-
-public class Interactable : MonoBehaviour
+public class Interactable : MonoBehaviour, IPointerEnterHandler
 {
 
     [Header("Events")]
@@ -39,6 +39,11 @@ public class Interactable : MonoBehaviour
     public void OnHit()
     {
         m_onHitEvents?.Invoke();
+    }
+
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        m_onTargetedEvents?.Invoke();
     }
 
     //// Not relevant for the project at the moment + assembly reference blocked

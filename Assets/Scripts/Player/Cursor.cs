@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.UIElements;
+using UnityEngine.UI;
 
 [RequireComponent(typeof(Image))]
 [RequireComponent(typeof(AudioSource))]
@@ -20,9 +20,9 @@ public class Cursor : MonoBehaviour
     [SerializeField] protected Sprite m_spriteClicked;
     [SerializeField] protected AudioClip m_clickSFX;
 
+
     private void OnEnable()
     {
-
         m_cursorImage = GetComponent<Image>();
         m_cursorImage.sprite = m_spriteDefault;
         m_audioSource = GetComponent<AudioSource>();
@@ -31,6 +31,7 @@ public class Cursor : MonoBehaviour
     }
     void Start()
     {
+
         m_InputHandler.m_inputActions.Player.Look.performed += OnCursorMove;
         m_InputHandler.m_inputActions.Player.Action.started += OnClickCursor;
         m_InputHandler.m_inputActions.Player.Action.canceled += OnReleaseCursor;
@@ -55,7 +56,7 @@ public class Cursor : MonoBehaviour
 
         Vector3 adjustedCursorPosition = new Vector3(m_cursorPosition.x, m_cursorPosition.y, m_cursorDepth);
 
-        transform.position = Camera.main.ScreenToWorldPoint(adjustedCursorPosition);
+        transform.position = adjustedCursorPosition;
     }
 
     public enum ClickState
@@ -74,7 +75,7 @@ public class Cursor : MonoBehaviour
                 m_cursorImage.sprite = m_spriteDefault;
                 break;
             case ClickState.Hover:
-                m_cursorImage.sprite = m_spriteClicked;
+                m_cursorImage.sprite = m_spriteHover;
                 break;
             case ClickState.Clicked:
                 m_cursorImage.sprite = m_spriteClicked;
