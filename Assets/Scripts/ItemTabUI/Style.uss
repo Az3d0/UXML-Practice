@@ -1,0 +1,14 @@
+.container {
+    background-color: rgb(192, 135, 135);
+}
+
+.tabElement {
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 41px;
+    padding-right: 41px;
+    padding-bottom: 41px;
+    padding-left: 41px;
+}
