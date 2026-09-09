@@ -12,3 +12,6 @@
     padding-bottom: 41px;
     padding-left: 41px;
 }
+
+.draggable {
+}
