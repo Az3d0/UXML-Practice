@@ -8,6 +8,7 @@ public class SimpleDragManipulator : PointerManipulator
     Vector2 m_pointerStartPanel;
     Vector2 m_elementStartWorld;
 
+    //capture the size of the original and change it to absolute so visual element size does not change 
     bool m_isDragging;
     public SimpleDragManipulator(VisualElement target)
     {

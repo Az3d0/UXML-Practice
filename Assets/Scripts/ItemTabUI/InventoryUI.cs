@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -5,30 +6,34 @@ using UnityEngine.UIElements;
 [RequireComponent(typeof(PanelRenderer))]
 public class InventoryUI : MonoBehaviour
 {
-    private UIDocument m_uiDocument;
+    private PanelRenderer m_panelRenderer;
+
+    private bool m_isReady;
     private List<VisualElement> m_dragabbles = new List<VisualElement>();
     private void OnEnable()
     {
-        m_uiDocument = GetComponent<UIDocument>();
+        m_panelRenderer = GetComponent<PanelRenderer>();
+        m_panelRenderer.RegisterUIReloadCallback(OnUIReload);
 
-        VisualElement root = m_uiDocument.rootVisualElement;
+    }
 
+    private void OnDisable()
+    {
+        m_isReady = false;
+        if (m_panelRenderer != null)
+        {
+            m_panelRenderer.UnregisterUIReloadCallback(OnUIReload);
+        }
+    }
+    private void OnUIReload(PanelRenderer panelRenderer, VisualElement rootElement)
+    {
+        VisualElement root = rootElement;
         m_dragabbles = root.Query<VisualElement>(className: "draggable").ToList();
 
         foreach (VisualElement element in m_dragabbles)
         {
             element.AddManipulator(new SimpleDragManipulator(element));
         }
-    }
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 }
 

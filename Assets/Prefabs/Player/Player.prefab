@@ -137,11 +137,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 160455578843119364}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 1870, y: -1030}
   m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 0, y: 1}
 --- !u!222 &3226266870755165056
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -379,6 +379,7 @@ GameObject:
   m_Component:
   - component: {fileID: 79151454511224012}
   - component: {fileID: 5865500232236954385}
+  - component: {fileID: 543726619618474540}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -416,6 +417,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8cdf522b5b4a3b48917df56d0992216, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InputHandler
+--- !u!114 &543726619618474540
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6589461754367240056}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a4c5920040945c4da2a9743e0d23611, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Project.Managers::PlayerManager
+  m_defaultPlayer: {fileID: 0}
 --- !u!1 &6843416045918736805
 GameObject:
   m_ObjectHideFlags: 0
