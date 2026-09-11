@@ -3,16 +3,23 @@ using UnityEngine;
 using UnityEngine.Animations;
 using UnityEngine.UIElements;
 
-public class SimpleDragManipulator : PointerManipulator
+public class DragAndDropManipulator : PointerManipulator
 {
+
+    readonly Action<VisualElement> m_onDrop;
     Vector2 m_pointerStartPanel;
     Vector2 m_elementStartWorld;
 
+
     //capture the size of the original and change it to absolute so visual element size does not change 
     bool m_isDragging;
-    public SimpleDragManipulator(VisualElement target)
+    public DragAndDropManipulator(
+        VisualElement target,
+        Action<VisualElement> onDrop = null
+        )
     {
         this.target = target;
+        m_onDrop = onDrop;
     }
     protected override void RegisterCallbacksOnTarget()
     {
@@ -85,6 +92,28 @@ public class SimpleDragManipulator : PointerManipulator
 
     private void OnPointerCaptureOut(PointerCaptureOutEvent evt)
     {
+        SnapBackToStart();
+
         m_isDragging = false;
+
+    }
+
+    //VisualElement FindClosestSlot(bool requireOverlap)
+    //{
+    //    if (target.panel == null) return null;
+
+    //    VisualElement root = target.panel.visualTree;
+
+
+    //    return null;
+    //}
+
+    void SnapBackToStart()
+    {
+        if (target.parent == null) return;
+
+        Vector2 localStart = target.parent.WorldToLocal(m_elementStartWorld);
+        target.style.left = localStart.x;
+        target.style.top = localStart.y;
     }
 }

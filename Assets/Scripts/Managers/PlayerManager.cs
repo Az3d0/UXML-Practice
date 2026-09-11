@@ -6,10 +6,6 @@ public class PlayerManager : MonoBehaviour
 {
     public static PlayerManager Instance;
 
-    [SerializeField] private GameObject m_defaultPlayer;
-
-    private GameObject m_enabledPlayer;
-    private GameObject m_dormantPlayer;
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -24,6 +20,10 @@ public class PlayerManager : MonoBehaviour
 
     }
 
+    private void Start()
+    {
+        
+    }
     /// <summary>
     /// /Not needed for now
     /// </summary>
@@ -55,25 +55,4 @@ public class PlayerManager : MonoBehaviour
     //        Debug.LogWarning("TryUpdatePlayer failed: no relevant data parsed");
     //    }
     //}
-    public void ResetDefaultPlayer()
-    {
-        if (m_defaultPlayer == null)
-        {
-            Debug.LogWarning("ResetDefaultPlayer failed: No default player assigned.");
-            return;
-        }
-
-        //TryUpdatePlayer(m_defaultPlayer);
-    }
-
-    public void TryEnableDormantPlayer()
-    {
-        if (m_dormantPlayer == null)
-        {
-            Debug.LogWarning("TryActivateDormantPlayer failed: No dormant player assigned.");
-            return;
-        }
-
-        //TryUpdatePlayer(m_dormantPlayer);
-    }
 }

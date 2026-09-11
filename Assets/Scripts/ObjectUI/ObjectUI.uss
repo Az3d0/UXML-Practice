@@ -1,0 +1,6 @@
+:root {
+}
+
+.name {
+	font-size: 40px;
+}
