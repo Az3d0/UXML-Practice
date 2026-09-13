@@ -45,6 +45,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Project.Inventory::Inventory
   m_inventoryUIPrefab: {fileID: 6955723468968044226, guid: 0f8f5bfbc9748764389aa992ef2f5f3c, type: 3}
+  m_testItem: {fileID: 11400000, guid: f098f9873c9089246ba9ad000cc1e8bd, type: 2}
 --- !u!1 &2988907069274009499
 GameObject:
   m_ObjectHideFlags: 0
@@ -207,7 +208,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb315e9d88fdef44c9a4d1ddafb7ed08, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Project.Player::Cursor
-  m_InputHandler: {fileID: 5865500232236954385}
+  m_InputManager: {fileID: 6035504945877466251}
   m_spriteDefault: {fileID: 21300000, guid: b1af563946194c74ab7a4cee4155abc7, type: 3}
   m_spriteHover: {fileID: 21300000, guid: 81369a71f5249be4d9021702faba4862, type: 3}
   m_spriteClicked: {fileID: 21300000, guid: 96be995e50f2d1842878539151aa1f12, type: 3}

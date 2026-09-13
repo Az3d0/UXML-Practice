@@ -10,7 +10,7 @@ public class Cursor : MonoBehaviour
     private Image m_cursorImage;
     private Vector2 m_cursorPosition;
     private float m_cursorDepth;
-    [SerializeField] private InputManager m_InputHandler;
+    [SerializeField] private InputManager m_InputManager;
 
 
     protected AudioSource m_audioSource;
@@ -32,9 +32,9 @@ public class Cursor : MonoBehaviour
     void Start()
     {
 
-        m_InputHandler.m_inputActions.Player.Look.performed += OnCursorMove;
-        m_InputHandler.m_inputActions.Player.Action.started += OnClickCursor;
-        m_InputHandler.m_inputActions.Player.Action.canceled += OnReleaseCursor;
+        m_InputManager.m_inputActions.Player.Look.performed += OnCursorMove;
+        m_InputManager.m_inputActions.Player.Action.started += OnClickCursor;
+        m_InputManager.m_inputActions.Player.Action.canceled += OnReleaseCursor;
 
     }
 

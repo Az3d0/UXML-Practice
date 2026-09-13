@@ -8,9 +8,14 @@ using UnityEngine.UIElements;
 public class Inventory : MonoBehaviour
 {
     [SerializeField] private GameObject m_inventoryUIPrefab;
+    /// <summary>
+    /// only used for testing
+    /// </summary>
+    [SerializeField] private ItemSO m_testItem;
     private InventoryUI m_inventoryUI;
     private List<ItemSO> m_items = new List<ItemSO>();
     private Action<ItemSO> m_onInventoryChanged;
+
 
     private void OnEnable()
     {
@@ -18,9 +23,12 @@ public class Inventory : MonoBehaviour
         if (m_inventoryUI != null) m_inventoryUI.InventoryUIUpdated += OnInventoryUpdated;
     }
 
-    private void Start()
+    private void Update()
     {
-        //create dragabbles in inventoryUI based on m_items
+        //if(Input.GetKeyDown(KeyCode.Space))
+        //{
+        //    AddItemToInventory(m_testItem);
+        //}
     }
 
     private void OnDisable()
@@ -43,6 +51,7 @@ public class Inventory : MonoBehaviour
 
         if (go.TryGetComponent(out InventoryUI inventoryUI))
         {
+            Debug.Log("Inventory Instantiated");
             return inventoryUI;
         }
         else
@@ -51,5 +60,12 @@ public class Inventory : MonoBehaviour
             Debug.LogWarning($"No InventoryUI attached to prefab found on {gameObject}");
             return null;
         }
+    }
+
+    void AddItemToInventory(ItemSO item)
+    {
+        Debug.Log("Add Item to Inventory");
+        m_items.Add(item);
+        m_inventoryUI.InventoryUpdated(item);
     }
 }
