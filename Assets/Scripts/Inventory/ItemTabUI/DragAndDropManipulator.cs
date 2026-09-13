@@ -92,6 +92,7 @@ public class DragAndDropManipulator : PointerManipulator
 
     private void OnPointerCaptureOut(PointerCaptureOutEvent evt)
     {
+        m_onDrop?.Invoke(target);
         SnapBackToStart();
 
         m_isDragging = false;

@@ -1,5 +1,50 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &290195248776016057
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7032420086525401128}
+  - component: {fileID: 4217292034490654168}
+  m_Layer: 0
+  m_Name: Inventory
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7032420086525401128
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 290195248776016057}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 1920, y: 1080, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 79151454511224012}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4217292034490654168
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 290195248776016057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5fd79e37fc956440820514df25e28aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Project.Inventory::Inventory
+  m_inventoryUIPrefab: {fileID: 6955723468968044226, guid: 0f8f5bfbc9748764389aa992ef2f5f3c, type: 3}
 --- !u!1 &2988907069274009499
 GameObject:
   m_ObjectHideFlags: 0
@@ -381,7 +426,7 @@ GameObject:
   - component: {fileID: 5865500232236954385}
   - component: {fileID: 543726619618474540}
   m_Layer: 0
-  m_Name: Player
+  m_Name: FinalPlayer
   m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -403,6 +448,7 @@ Transform:
   - {fileID: 576371888777582314}
   - {fileID: 4647430503304447318}
   - {fileID: 160455578843119364}
+  - {fileID: 7032420086525401128}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5865500232236954385
@@ -429,7 +475,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a4c5920040945c4da2a9743e0d23611, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Project.Managers::PlayerManager
-  m_defaultPlayer: {fileID: 0}
 --- !u!1 &6843416045918736805
 GameObject:
   m_ObjectHideFlags: 0

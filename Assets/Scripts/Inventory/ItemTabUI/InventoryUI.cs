@@ -10,6 +10,7 @@ public class InventoryUI : MonoBehaviour
 
     private bool m_isReady;
     private List<VisualElement> m_dragabbles = new List<VisualElement>();
+    public event Action<VisualElement> InventoryUIUpdated;
 
     private void OnEnable()
     {
@@ -33,9 +34,17 @@ public class InventoryUI : MonoBehaviour
 
         foreach (VisualElement element in m_dragabbles)
         {
-            element.AddManipulator(new DragAndDropManipulator(element));
+            var manipulator = new DragAndDropManipulator(
+                    element,
+                    OnItemDropped);
+            element.AddManipulator(manipulator);
         }
 
+    }
+
+    void OnItemDropped(VisualElement element)
+    {
+        InventoryUIUpdated?.Invoke(element);
     }
 }
 
