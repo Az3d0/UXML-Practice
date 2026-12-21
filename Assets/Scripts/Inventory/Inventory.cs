@@ -14,30 +14,72 @@ public class Inventory : MonoBehaviour
     [SerializeField] private ItemSO m_testItem;
     private InventoryUI m_inventoryUI;
     private List<ItemSO> m_items = new List<ItemSO>();
-    private Action<ItemSO> m_onInventoryChanged;
+    private Dictionary<ItemSO, InventoryItem> m_itemDictionary = new Dictionary<ItemSO, InventoryItem>();
+    public event Action<ItemSO, InventoryItem> OnInventoryUpdated;
 
+
+    private void Update()
+    {
+
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            OnItemPickedUp(m_testItem);
+        }
+    }
 
     private void OnEnable()
     {
         m_inventoryUI = InitiateInventoryUI(m_inventoryUIPrefab);
-        if (m_inventoryUI != null) m_inventoryUI.InventoryUIUpdated += OnInventoryUpdated;
-    }
+        OnInventoryUpdated += m_inventoryUI.InventoryUpdated;
 
-    private void Update()
-    {
-        //if(Input.GetKeyDown(KeyCode.Space))
-        //{
-        //    AddItemToInventory(m_testItem);
-        //}
+        if (m_inventoryUI != null) m_inventoryUI.InventoryUIManipulated += OnInventoryUIManipulated;
     }
 
     private void OnDisable()
     {
-        if (m_inventoryUI != null) m_inventoryUI.InventoryUIUpdated -= OnInventoryUpdated;
+        if(m_inventoryUI) Destroy(m_inventoryUI);
+        if (m_inventoryUI != null) m_inventoryUI.InventoryUIManipulated -= OnInventoryUIManipulated;
     }
-    private void OnInventoryUpdated(VisualElement element)
+    public void OnItemPickedUp(ItemSO itemData)
     {
-        Debug.Log("element dropped");
+
+        if (!TryAddToStack(itemData, m_itemDictionary))
+        {
+            AddNew(itemData, m_itemDictionary, m_items);
+        }
+
+    }
+
+
+    private bool TryAddToStack(ItemSO itemData, Dictionary<ItemSO, InventoryItem> dictionary)
+    {
+        Debug.Log($"TryAddToStack {itemData}");
+        if (dictionary.TryGetValue(itemData, out InventoryItem value))
+        {
+            value.AddToStack();
+            OnInventoryUpdated?.Invoke(itemData, value);
+            Debug.Log($"Item added to stack {itemData}");
+            return true;
+        }
+        else
+        {
+            Debug.Log($"No existing item foundin inventory: {itemData}");
+            return false;
+        }
+    }
+    private void AddNew(ItemSO itemData, Dictionary<ItemSO, InventoryItem> dictionary, List<ItemSO> list)
+    {
+        m_items.Add(itemData);
+        Debug.Log($"Add new item {itemData}");
+
+        InventoryItem newItem = new InventoryItem(itemData);
+        m_itemDictionary.Add(itemData, newItem);
+        OnInventoryUpdated?.Invoke(itemData, newItem);
+
+    }
+    private void OnInventoryUIManipulated(VisualElement element)
+    {
+        Debug.Log("UI");
     }
 
     private InventoryUI InitiateInventoryUI(GameObject go)
@@ -60,12 +102,5 @@ public class Inventory : MonoBehaviour
             Debug.LogWarning($"No InventoryUI attached to prefab found on {gameObject}");
             return null;
         }
-    }
-
-    void AddItemToInventory(ItemSO item)
-    {
-        Debug.Log("Add Item to Inventory");
-        m_items.Add(item);
-        m_inventoryUI.InventoryUpdated(item);
     }
 }

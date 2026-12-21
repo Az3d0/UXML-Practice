@@ -1,6 +1,9 @@
 using Microsoft.Extensions.Logging.Abstractions;
+using PlasticPipe.PlasticProtocol.Messages;
 using System;
 using System.Collections.Generic;
+using TextMateSharp.Grammars;
+using UnityEditor;
 using UnityEditor.Graphs;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -11,14 +14,18 @@ public class InventoryUI : MonoBehaviour
     private PanelRenderer m_panelRenderer;
 
     private bool m_isReady;
-    private List<VisualElement> m_dragabbles = new List<VisualElement>();
-    private List<VisualElement> m_slots = new List<VisualElement>(); 
+    private static List<VisualElement> m_dragabbles = new List<VisualElement>();
+    private static List<VisualElement> m_slots = new List<VisualElement>(); 
 
-    public event Action<VisualElement> InventoryUIUpdated;
+    public event Action<VisualElement> InventoryUIManipulated;
+
+    private void Awake()
+    {
+        m_panelRenderer = GetComponent<PanelRenderer>();
+    }
 
     private void OnEnable()
     {
-        m_panelRenderer = GetComponent<PanelRenderer>();
         m_panelRenderer.RegisterUIReloadCallback(OnUIReload);
 
     }
@@ -48,35 +55,40 @@ public class InventoryUI : MonoBehaviour
 
         m_slots = root.Query<VisualElement>(className: "slot").ToList();
     }
-
-    private void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            ItemSO item = new ItemSO();
-            InventoryUpdated(item);
-        }
-
-    }
     void OnItemDropped(VisualElement element)
     {
 
-        InventoryUIUpdated?.Invoke(element);
+        InventoryUIManipulated?.Invoke(element);
     }
 
-    public void InventoryUpdated(ItemSO item)
+    public void InventoryUpdated(ItemSO data, InventoryItem item)
     {
+
+        //change to conditional based on new or stacked item
         Debug.Log(m_slots.Count);
         VisualElement slot = FindEmptySlot(m_slots);
+
+        VisualElement dragable = new VisualElement();
+        StyleSheet style = data.Style;
+        if (style) dragable.styleSheets.Add(style);
+        else Debug.Log("no stylesheet found");
+        dragable.style.backgroundColor = Color.red;
+        dragable.style.width = slot.style.width;
+        dragable.style.height = slot.style.height;
+        dragable.BringToFront();
+        slot.Add(dragable);
+
     }
 
     private VisualElement FindEmptySlot(List<VisualElement> slots)
     {
-        Debug.Log("Finding empty slot");
+        Debug.Log($"Finding empty slot in {m_slots}. Count: {m_slots.Count}");
+
         foreach (VisualElement slot in slots)
         {
             if (slot.childCount != 0) 
             {
+                Debug.Log("slot has child");
                 continue;
             }
 
@@ -87,7 +99,7 @@ public class InventoryUI : MonoBehaviour
             }
                 
         }
-
+        Debug.Log("no empty slot found");
         return null;
     }
 }
