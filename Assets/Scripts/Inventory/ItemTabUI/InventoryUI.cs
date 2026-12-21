@@ -1,23 +1,23 @@
-using Microsoft.Extensions.Logging.Abstractions;
-using PlasticPipe.PlasticProtocol.Messages;
 using System;
 using System.Collections.Generic;
-using TextMateSharp.Grammars;
-using UnityEditor;
-using UnityEditor.Graphs;
 using UnityEngine;
 using UnityEngine.UIElements;
-using static UnityEngine.Audio.ProcessorInstance.AvailableData;
 
 [RequireComponent(typeof(PanelRenderer))]
 public class InventoryUI : MonoBehaviour
 {
+
+    const string k_draggableClassName = "draggable";
+    const string k_slotContainerName = "slots-container";
+    const string k_slotclassName = "slots";
+
     private PanelRenderer m_panelRenderer;
 
+    [SerializeField] private VisualTreeAsset m_slotPrefab;
     private bool m_isReady;
     private static List<VisualElement> m_dragabbles = new List<VisualElement>();
-    private static List<VisualElement> m_slots = new List<VisualElement>(); 
-
+    private static List<VisualElement> m_slots = new List<VisualElement>();
+    private static Dictionary<ItemSO, VisualElement> m_slotDictionary = new Dictionary<ItemSO, VisualElement>();
     public event Action<VisualElement> InventoryUIManipulated;
 
     private void Awake()
@@ -27,6 +27,7 @@ public class InventoryUI : MonoBehaviour
 
     private void OnEnable()
     {
+        m_isReady = true;
         m_panelRenderer.RegisterUIReloadCallback(OnUIReload);
 
     }
@@ -49,41 +50,63 @@ public class InventoryUI : MonoBehaviour
         {
             var manipulator = new DragAndDropManipulator(
                     element,
-                    OnItemDropped);
+                    OnItemDropped,
+                    k_slotContainerName,
+                    k_slotclassName);
             element.AddManipulator(manipulator);
         }
 
         m_slots = root.Query<VisualElement>(className: "slot").ToList();
     }
-    void OnItemDropped(VisualElement element)
+    void OnItemDropped(VisualElement element, VisualElement slot)
     {
-
+        Debug.Log($"Item dropped: {element}");
         InventoryUIManipulated?.Invoke(element);
     }
 
-    public void InventoryUpdated(ItemSO data, InventoryItem item)
+    public void InventoryUpdated(InventoryItem item)
     {
+        Debug.Log($"updating inventory: {item}");
+        if (m_slotDictionary.TryGetValue(item.ItemData, out VisualElement slot))
+        {
+            UpdateStackAtSlot(item, slot);
+        }
+        else
+        {
+            CreateNewItemInSlot(item, FindEmptySlot(m_slots));
+        }
+    }
 
-        //change to conditional based on new or stacked item
-        Debug.Log(m_slots.Count);
-        VisualElement slot = FindEmptySlot(m_slots);
+    private void UpdateStackAtSlot(InventoryItem item, VisualElement slot)
+    {
+        Label stack = slot.Query<Label>(className: "item-stack-label");
+        stack.text = item.Stacksize.ToString(); 
+    }
+    //replace with a prefab solution
+    private void CreateNewItemInSlot(InventoryItem item, VisualElement slot)
+    {
+        ItemSO data = item.ItemData;
+        VisualElement slotPrefab = m_slotPrefab.CloneTree();
 
-        VisualElement draggable = new VisualElement();
-        slot.Add(draggable);
-        StyleSheet style = data.Style;
-        if (style) draggable.styleSheets.Add(style);
-        else Debug.Log("no stylesheet found");
+        Label stack = slotPrefab.Query<Label>(className: "item-stack-label");
+        VisualElement draggable = slotPrefab.Query<VisualElement>(className: "draggable");
+
+        slot.Add(slotPrefab);
+
+        stack.text = item.Stacksize.ToString();
+        slotPrefab.style.width = slot.style.width;
+        slotPrefab.style.height = 225;
+        slotPrefab.BringToFront();
+
         draggable.style.backgroundImage = new StyleBackground(data.Icon);
-        draggable.style.translate = new Translate(0, 0, 0);
-        draggable.style.width = slot.style.width;
-        draggable.style.height = 225;
-        draggable.AddToClassList("draggable");
-        draggable.BringToFront();
-        m_dragabbles.Add(draggable);
+
         var manipulator = new DragAndDropManipulator(
         draggable,
         OnItemDropped);
         draggable.AddManipulator(manipulator);
+        draggable.dataSource = data;
+        m_dragabbles.Add(draggable);
+        m_slotDictionary.Add(data, slot);
     }
 
     private VisualElement FindEmptySlot(List<VisualElement> slots)
@@ -94,7 +117,7 @@ public class InventoryUI : MonoBehaviour
         {
             if (slot.childCount != 0) 
             {
-                Debug.Log("slot has child");
+                Debug.Log("slot not empty");
                 continue;
             }
 

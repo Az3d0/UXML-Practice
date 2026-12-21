@@ -16,6 +16,6 @@ MonoBehaviour:
   m_icon: {fileID: 21300000, guid: 3a87995900fc5ed45bbd219a3ecf7f16, type: 3}
   m_prefab: {fileID: 8347523727301341345, guid: 5385b2763b87c7245808c9b565fa0cf9, type: 3}
   m_description: 
-  m_amount: 0
+  m_amount: 1
   m_uniqueID: 0
   m_style: {fileID: 7433441132597879392, guid: 32421c3444fe8d6429ec838af36d7f97, type: 3}

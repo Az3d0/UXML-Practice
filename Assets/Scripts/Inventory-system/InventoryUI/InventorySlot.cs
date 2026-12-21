@@ -1,9 +1,7 @@
 using System;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
-using static CollectibleItemSO;
 
 public class InventorySlot : MonoBehaviour
 {
@@ -17,7 +15,7 @@ public class InventorySlot : MonoBehaviour
     [SerializeField] private TextMeshProUGUI m_stackLabel;
     [SerializeField] private TextMeshProUGUI m_description;
     public Image Icon => m_icon;
-    protected InventoryItemDataSO m_data;
+    protected ItemSO m_data;
     protected InventoryItem m_item;
     public InventoryItem Item => m_item;
     protected bool m_empty;

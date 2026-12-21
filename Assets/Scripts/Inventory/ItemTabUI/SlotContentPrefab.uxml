@@ -1,0 +1,5 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/Scripts/Inventory/ItemTabUI/CustomStyle.uss?fileID=7433441132597879392&amp;guid=32421c3444fe8d6429ec838af36d7f97&amp;type=3#CustomStyle"/>
+    <ui:Label text="Test" class="item-stack-label" style="align-items: flex-start; justify-content: flex-start; background-position-x: center; -unity-text-align: upper-right; color: rgb(255, 7, 7); -unity-font-style: bold; background-color: rgba(0, 0, 0, 0.62);"/>
+    <ui:VisualElement class="draggable" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=8228938214290033325&amp;guid=d3cf2ecce33ab154da5814a5f82db765&amp;type=3#console.erroricon@2x&quot;);"/>
+</ui:UXML>

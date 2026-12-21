@@ -15,12 +15,11 @@ public class Inventory : MonoBehaviour
     private InventoryUI m_inventoryUI;
     private List<ItemSO> m_items = new List<ItemSO>();
     private Dictionary<ItemSO, InventoryItem> m_itemDictionary = new Dictionary<ItemSO, InventoryItem>();
-    public event Action<ItemSO, InventoryItem> OnInventoryUpdated;
+    public event Action<InventoryItem> OnInventoryUpdated;
 
 
     private void Update()
     {
-
         if (Input.GetKeyDown(KeyCode.Space))
         {
             OnItemPickedUp(m_testItem);
@@ -57,7 +56,7 @@ public class Inventory : MonoBehaviour
         if (dictionary.TryGetValue(itemData, out InventoryItem value))
         {
             value.AddToStack();
-            OnInventoryUpdated?.Invoke(itemData, value);
+            OnInventoryUpdated?.Invoke(value);
             Debug.Log($"Item added to stack {itemData}");
             return true;
         }
@@ -74,7 +73,7 @@ public class Inventory : MonoBehaviour
 
         InventoryItem newItem = new InventoryItem(itemData);
         m_itemDictionary.Add(itemData, newItem);
-        OnInventoryUpdated?.Invoke(itemData, newItem);
+        OnInventoryUpdated?.Invoke(newItem);
 
     }
     private void OnInventoryUIManipulated(VisualElement element)

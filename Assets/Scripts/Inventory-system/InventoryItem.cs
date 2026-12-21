@@ -4,12 +4,12 @@ using UnityEngine;
 [Serializable]
 public class InventoryItem
 {
-    public InventoryItemDataSO ItemData;
+    public ItemSO ItemData;
     private int m_stackSize;
     public int Stacksize => m_stackSize;
 
 
-    public InventoryItem(InventoryItemDataSO itemData)
+    public InventoryItem(ItemSO itemData)
     {
         ItemData = itemData;
         AddToStack();
