@@ -7,6 +7,7 @@ using UnityEditor;
 using UnityEditor.Graphs;
 using UnityEngine;
 using UnityEngine.UIElements;
+using static UnityEngine.Audio.ProcessorInstance.AvailableData;
 
 [RequireComponent(typeof(PanelRenderer))]
 public class InventoryUI : MonoBehaviour
@@ -44,7 +45,6 @@ public class InventoryUI : MonoBehaviour
         VisualElement root = rootElement;
 
         m_dragabbles = root.Query<VisualElement>(className: "draggable").ToList();
-
         foreach (VisualElement element in m_dragabbles)
         {
             var manipulator = new DragAndDropManipulator(
@@ -68,16 +68,22 @@ public class InventoryUI : MonoBehaviour
         Debug.Log(m_slots.Count);
         VisualElement slot = FindEmptySlot(m_slots);
 
-        VisualElement dragable = new VisualElement();
+        VisualElement draggable = new VisualElement();
+        slot.Add(draggable);
         StyleSheet style = data.Style;
-        if (style) dragable.styleSheets.Add(style);
+        if (style) draggable.styleSheets.Add(style);
         else Debug.Log("no stylesheet found");
-        dragable.style.backgroundColor = Color.red;
-        dragable.style.width = slot.style.width;
-        dragable.style.height = slot.style.height;
-        dragable.BringToFront();
-        slot.Add(dragable);
-
+        draggable.style.backgroundImage = new StyleBackground(data.Icon);
+        draggable.style.translate = new Translate(0, 0, 0);
+        draggable.style.width = slot.style.width;
+        draggable.style.height = 225;
+        draggable.AddToClassList("draggable");
+        draggable.BringToFront();
+        m_dragabbles.Add(draggable);
+        var manipulator = new DragAndDropManipulator(
+        draggable,
+        OnItemDropped);
+        draggable.AddManipulator(manipulator);
     }
 
     private VisualElement FindEmptySlot(List<VisualElement> slots)
