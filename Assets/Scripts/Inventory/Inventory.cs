@@ -72,12 +72,30 @@ public class Inventory : MonoBehaviour
         Debug.Log($"Add new item {itemData}");
 
         InventoryItem newItem = new InventoryItem(itemData);
+        newItem.OnDestroy += OnItemDestroyed;
         m_itemDictionary.Add(itemData, newItem);
         OnInventoryUpdated?.Invoke(newItem);
 
     }
-    private void OnInventoryUIManipulated(VisualElement element)
+
+    private void OnItemDestroyed(InventoryItem item)
     {
+        ItemSO data = item.ItemData;
+        m_items.Remove(data);
+        m_itemDictionary.Remove(data);
+    }
+
+    private void OnInventoryUIManipulated(VisualElement slot, VisualElement closestSlot)
+    {
+        if(closestSlot == null)
+        {
+            ItemSO data = (ItemSO)slot.dataSource;
+            if (m_itemDictionary.TryGetValue(data, out InventoryItem item))
+            {
+                item.RemoveFromStack();
+            }
+            //drop into world
+        }
         Debug.Log("UI");
     }
 

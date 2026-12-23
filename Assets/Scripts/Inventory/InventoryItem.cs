@@ -7,8 +7,7 @@ public class InventoryItem
     public ItemSO ItemData;
     private int m_stackSize;
     public int Stacksize => m_stackSize;
-
-
+    public event Action<InventoryItem> OnDestroy;
     public InventoryItem(ItemSO itemData)
     {
         ItemData = itemData;
@@ -21,6 +20,11 @@ public class InventoryItem
 
     public void RemoveFromStack()
     {
+        Debug.Log($"Removing from stack:{this}, new number: {m_stackSize}");
         m_stackSize--;
+        if(m_stackSize <= 0)
+        {
+            OnDestroy?.Invoke(this);
+        }
     }
 }
