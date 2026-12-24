@@ -7,16 +7,13 @@ using UnityEngine.UIElements;
 
 public class Inventory : MonoBehaviour
 {
-    [SerializeField] private GameObject m_inventoryUIPrefab;
-    /// <summary>
-    /// only used for testing
-    /// </summary>
     [SerializeField] private ItemSO m_testItem;
-    private InventoryUI m_inventoryUI;
+    [SerializeField] private InventoryUI m_inventoryUI;
     private List<ItemSO> m_items = new List<ItemSO>();
     private Dictionary<ItemSO, InventoryItem> m_itemDictionary = new Dictionary<ItemSO, InventoryItem>();
     public event Action<InventoryItem> OnInventoryUpdated;
 
+    public Dictionary<ItemSO, InventoryItem> ItemDictionary => m_itemDictionary;
 
     private void Update()
     {
@@ -28,15 +25,16 @@ public class Inventory : MonoBehaviour
 
     private void OnEnable()
     {
-        m_inventoryUI = InitiateInventoryUI(m_inventoryUIPrefab);
-        OnInventoryUpdated += m_inventoryUI.InventoryUpdated;
-
+        OnInventoryUpdated += m_inventoryUI.InventoryDataUpdated;
         if (m_inventoryUI != null) m_inventoryUI.InventoryUIManipulated += OnInventoryUIManipulated;
     }
 
+    private void Start()
+    {
+        m_inventoryUI.SourceInventory = this;
+    }
     private void OnDisable()
     {
-        if(m_inventoryUI) Destroy(m_inventoryUI);
         if (m_inventoryUI != null) m_inventoryUI.InventoryUIManipulated -= OnInventoryUIManipulated;
     }
     public void OnItemPickedUp(ItemSO itemData)
@@ -87,37 +85,19 @@ public class Inventory : MonoBehaviour
 
     private void OnInventoryUIManipulated(VisualElement slot, VisualElement closestSlot)
     {
-        if(closestSlot == null)
+        Debug.Log("InventoryUIManipulated");
+
+        if (closestSlot == null)
         {
             ItemSO data = (ItemSO)slot.dataSource;
+
+            if (data == null)
+                return;
             if (m_itemDictionary.TryGetValue(data, out InventoryItem item))
             {
                 item.RemoveFromStack();
             }
             //drop into world
-        }
-        Debug.Log("UI");
-    }
-
-    private InventoryUI InitiateInventoryUI(GameObject go)
-    {
-        if (go == null)
-        {
-            Debug.LogWarning($"No Inventory Prefab found on {gameObject}");
-            return null;
-        }
-        Instantiate(go);
-
-        if (go.TryGetComponent(out InventoryUI inventoryUI))
-        {
-            Debug.Log("Inventory Instantiated");
-            return inventoryUI;
-        }
-        else
-        {
-            Destroy(go);
-            Debug.LogWarning($"No InventoryUI attached to prefab found on {gameObject}");
-            return null;
         }
     }
 }

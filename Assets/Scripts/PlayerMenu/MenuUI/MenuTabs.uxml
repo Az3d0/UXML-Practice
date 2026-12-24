@@ -1,0 +1,11 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Template name="SettingsUI" src="project://database/Assets/Scripts/PlayerMenu/MenuUI/SettingsUI.uxml?fileID=9197481963319205126&amp;guid=c033442ac5cc895458099451cb69fb8b&amp;type=3#SettingsUI"/>
+    <Style src="project://database/Assets/Scripts/PlayerMenu/MenuUI/TabViewStyle.uss?fileID=7433441132597879392&amp;guid=79feff90d4214914089467963d6948e8&amp;type=3#TabViewStyle"/>
+    <ui:TabView name="TabView" style="top: 0; left: 0; height: 100%; width: 100%;">
+        <ui:Tab label="Notes" name="notes-tab"/>
+        <ui:Tab label="Inventory" name="inventory-tab"/>
+        <ui:Tab label="Settings" name="settings-tab">
+            <ui:Instance template="SettingsUI"/>
+        </ui:Tab>
+    </ui:TabView>
+</ui:UXML>

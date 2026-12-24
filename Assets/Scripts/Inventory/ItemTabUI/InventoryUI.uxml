@@ -1,12 +1,10 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/Scripts/Inventory/ItemTabUI/CustomStyle.uss?fileID=7433441132597879392&amp;guid=32421c3444fe8d6429ec838af36d7f97&amp;type=3#CustomStyle"/>
-    <ui:VisualElement name="Pane" style="flex-grow: 1; align-content: auto; align-items: center; position: relative; width: 100%; height: 100px;">
-        <ui:VisualElement name="slots-container" class="slots-container" style="flex-grow: 1; left: auto; bottom: 69px; align-items: center; align-self: center; width: 2615px; height: 222px; top: auto; align-content: center; justify-content: center; position: absolute; flex-direction: row;">
-            <ui:VisualElement name="Slot" class="slot" style="flex-grow: 1; height: 100%; background-color: rgb(205, 57, 86);"/>
-            <ui:VisualElement name="Slot" class="slot" style="flex-grow: 1; height: 100%; background-color: rgb(57, 205, 110);"/>
-            <ui:VisualElement name="Slot" class="slot" style="flex-grow: 1; height: 100%;"/>
-            <ui:VisualElement name="Slot" class="slot" style="flex-grow: 1; height: 100%; position: relative;"/>
-            <ui:VisualElement name="Slot" class="slot" style="flex-grow: 1; height: 100%;"/>
-        </ui:VisualElement>
+    <ui:VisualElement name="slots-container" class="slots-container" style="flex-grow: 1; left: auto; bottom: 70px; align-items: center; align-self: center; top: auto; align-content: center; justify-content: center; position: absolute; flex-direction: row;">
+        <ui:VisualElement name="Slot" class="slot" style="flex-grow: 1; height: 100%; background-color: rgb(205, 57, 86);"/>
+        <ui:VisualElement name="Slot" class="slot" style="flex-grow: 1; height: 100%; background-color: rgb(57, 205, 110);"/>
+        <ui:VisualElement name="Slot" class="slot" style="flex-grow: 1; height: 100%;"/>
+        <ui:VisualElement name="Slot" class="slot" style="flex-grow: 1; height: 100%; position: relative;"/>
+        <ui:VisualElement name="Slot" class="slot" style="flex-grow: 1; height: 100%;"/>
     </ui:VisualElement>
 </ui:UXML>

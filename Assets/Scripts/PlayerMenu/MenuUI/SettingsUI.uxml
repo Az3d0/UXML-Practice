@@ -1,0 +1,9 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:ScrollView>
+        <ui:Slider label="Volume" value="42" high-value="100"/>
+        <ui:Slider label="Test" value="42" high-value="100"/>
+        <ui:Button text="Controls"/>
+        <ui:Button text="Graphics" name="Button"/>
+        <ui:Button text="Exit" name="Button"/>
+    </ui:ScrollView>
+</ui:UXML>
