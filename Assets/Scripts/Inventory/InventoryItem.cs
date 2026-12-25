@@ -8,6 +8,7 @@ public class InventoryItem
     private int m_stackSize;
     public int Stacksize => m_stackSize;
     public event Action<InventoryItem> OnDestroy;
+    public string StackSizeString => m_stackSize.ToString();
     public InventoryItem(ItemSO itemData)
     {
         ItemData = itemData;

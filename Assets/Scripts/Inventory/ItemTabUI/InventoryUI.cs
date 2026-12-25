@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Unity.Properties;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -62,7 +63,7 @@ public class InventoryUI : MonoBehaviour
         {
             var manipulator = new DragAndDropManipulator(
                     element,
-                    OnItemDropped,
+                    OnItemDroppedInContainer,
                     OnItemDraggedOut,
                     k_slotContainerName,
                     k_slotclassName);
@@ -111,46 +112,46 @@ public class InventoryUI : MonoBehaviour
         target.style.height = itemSize.y;
     }
 
-    void OnItemDropped(VisualElement target, VisualElement slot)
+    void OnItemDroppedInContainer(VisualElement target, VisualElement slot)
     {
         Debug.Log("item dropped");
         InventoryUIManipulated?.Invoke(target, slot);
 
-        //swapping logic in development
-        //if (slot == null || target == null) return;
-
-        //if (target.parent.parent.dataSource != null && slot.parent.dataSource != null)
-        //{
-        //    SwapSlots(target, slot);
-        //}
-
-
+        SwapSlots(target, slot);
     }
 
 
     //swap logic in development
     private void SwapSlots(VisualElement target, VisualElement slot)
     {
-        //swap slot data
-        VisualElement targetSlot = target.parent.parent;
 
-        SourceInventory.ItemDictionary.TryGetValue((ItemSO)targetSlot.dataSource,
-            out InventoryItem targetItem);
-        SourceInventory.ItemDictionary.TryGetValue((ItemSO)slot.dataSource,
-            out InventoryItem slotItem);
+        if (slot == null)
+            return;
+        //is there a better way to get slot-container from target?
+        VisualElement targetSlotContent = target.parent.parent;
+        VisualElement newSlotContent = slot.Query<VisualElement>(className: "slot-content");
 
-        SetSlot(targetItem, slot);
-        SetSlot(slotItem, targetSlot);
+        InventoryItem targetItem = null;
+
+        if (targetSlotContent.dataSource != null)
+        {
+            targetItem = (InventoryItem)targetSlotContent.dataSource;
+        }
+
+        InventoryItem slotItem = null;
+        if (newSlotContent.dataSource != null)
+        {
+            slotItem = (InventoryItem)newSlotContent.dataSource;
+        }
+
+        SetSlot(targetItem, newSlotContent);
+        SetSlot(slotItem, targetSlotContent);
     }
 
     public void InventoryDataUpdated(InventoryItem item)
     {
         Debug.Log($"updating inventory: {item}");
-        if (m_slotDictionary.TryGetValue(item, out VisualElement slot))
-        {
-            UpdateStackAtSlot(item, slot);
-        }
-        else
+        if (!m_slotDictionary.TryGetValue(item, out VisualElement slot))
         {
             SetSlot(item, FindEmptySlot(m_slots));
         }
@@ -158,33 +159,35 @@ public class InventoryUI : MonoBehaviour
 
     private void SetSlot(InventoryItem item, VisualElement slot)
     {
-        //bind on runtime to replace other method. Use hybrid method with types in UI editor
-        ItemSO data = item.ItemData;
-        slot.dataSource = data;
 
-        Label stack = slot.Query<Label>(className: "item-stack-label");
-        VisualElement draggable = slot.Query<VisualElement>(className: "draggable");
+        VisualElement slotContent = slot.Query<VisualElement>(className: "slot-content");
+        slotContent.dataSource = item;
 
-        stack.text = item.Stacksize.ToString();
-
-        draggable.style.backgroundImage = new StyleBackground(data.Icon);
+        Label stack = slotContent.Query<Label>(className: "item-stack-label");
+        VisualElement draggable = slotContent.Query<VisualElement>(className: "draggable");
 
         if (!m_slotDictionary.ContainsKey(item))
         {
+            Debug.Log("adding new item to slot dictionary");
             m_slotDictionary.Add(item, slot);
         }
         else
         {
+            Debug.Log("swapping slot in dictionary");
+
             m_slotDictionary.TryGetValue(item, out VisualElement s);
             s = slot;
         }
 
-        //look into binding, this currently does not autoupdate
-        //stack?.SetBinding("text", new DataBinding()
-        //{
-        //    dataSource = item.Stacksize,
-        //    bindingMode = BindingMode.ToTarget
-        //});
+        //stacksize has to be bound in editor
+        var binding = new DataBinding
+        {
+            dataSource = item,
+            dataSourcePath = PropertyPath.FromName(nameof(item.StackSizeString)),
+            bindingMode = BindingMode.ToTarget
+        };
+        stack.dataSource = item;
+        stack?.SetBinding("text", binding);
     }
     private void UpdateStackAtSlot(InventoryItem item, VisualElement slot)
     {
@@ -209,7 +212,7 @@ public class InventoryUI : MonoBehaviour
 
         foreach (VisualElement slot in slots)
         {
-            if (slot.dataSource != null) 
+            if (m_slotDictionary.ContainsValue(slot)) 
             {
                 continue;
             }
@@ -225,4 +228,3 @@ public class InventoryUI : MonoBehaviour
         return null;
     }
 }
-

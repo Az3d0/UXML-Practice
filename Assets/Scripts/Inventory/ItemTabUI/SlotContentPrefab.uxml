@@ -1,5 +1,16 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/Scripts/Inventory/ItemTabUI/CustomStyle.uss?fileID=7433441132597879392&amp;guid=32421c3444fe8d6429ec838af36d7f97&amp;type=3#CustomStyle"/>
-    <ui:Label text="Test" class="item-stack-label" style="align-items: flex-start; justify-content: flex-start; background-position-x: center; -unity-text-align: upper-right; color: rgb(255, 7, 7); -unity-font-style: bold; background-color: rgba(0, 0, 0, 0.62);"/>
-    <ui:VisualElement class="draggable" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=8228938214290033325&amp;guid=d3cf2ecce33ab154da5814a5f82db765&amp;type=3#console.erroricon@2x&quot;);"/>
+    <ui:VisualElement name="slot-content" data-source-type="InventoryItem, Project.Inventory" class="slot-content" style="flex-grow: 1;">
+        <ui:VisualElement name="Draggable" class="draggable" style="flex-grow: 1;">
+            <Bindings>
+                <ui:DataBinding property="style.backgroundImage" data-source-path="ItemData.Icon" binding-mode="ToTarget"/>
+            </Bindings>
+        </ui:VisualElement>
+        <ui:Label text="Test" name="Stack" class="item-stack-label" style="align-items: flex-start; justify-content: flex-start; background-position-x: center; -unity-text-align: upper-right; color: rgb(255, 7, 7); -unity-font-style: bold; background-color: rgba(0, 0, 0, 0.62);"/>
+        <ui:Label text="Test" name="Name" class="item-name-label" style="align-items: flex-start; justify-content: flex-start; background-position-x: center; -unity-text-align: upper-right; color: rgb(255, 7, 7); -unity-font-style: bold; background-color: rgba(0, 0, 0, 0.62); position: absolute; top: auto; bottom: 0; right: 0; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; font-size: 40px;">
+            <Bindings>
+                <ui:DataBinding property="text" data-source-path="ItemData.Name" binding-mode="ToTarget"/>
+            </Bindings>
+        </ui:Label>
+    </ui:VisualElement>
 </ui:UXML>

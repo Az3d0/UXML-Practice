@@ -8,7 +8,7 @@ using UnityEngine.UIElements;
 public class DragAndDropManipulator : PointerManipulator
 {
 
-    readonly Action<VisualElement, VisualElement> m_onDrop;
+    readonly Action<VisualElement, VisualElement> m_onDroppedInContainer;
     readonly Action<VisualElement> m_onDragOut;
 
     //query not working with members declared. Check up on why
@@ -23,6 +23,8 @@ public class DragAndDropManipulator : PointerManipulator
     private VisualElement m_root;
     private VisualElement m_slotsRoot;
 
+
+
     public DragAndDropManipulator(
         VisualElement target,
         Action<VisualElement, VisualElement> onDrop = null,
@@ -32,17 +34,14 @@ public class DragAndDropManipulator : PointerManipulator
         )
     {
         this.target = target;
-        m_onDrop = onDrop;
+        m_onDroppedInContainer = onDrop;
         m_onDragOut = onDragOut;
         m_slotContainerName = slotContainerName;
         m_slotClassName = slotClassName;
 
         m_root = target.panel.visualTree;
-        m_slotsRoot = string.IsNullOrEmpty(m_slotContainerName)
-            ? m_root
-            : m_root.Q<VisualElement>("slots-container");
-        ;
-    }
+        m_slotsRoot = m_root.Query<VisualElement>(className: "slots-container");
+        }
     protected override void RegisterCallbacksOnTarget()
     {
         target.RegisterCallback<PointerDownEvent>(OnPointerDown);
@@ -80,6 +79,8 @@ public class DragAndDropManipulator : PointerManipulator
 
     private void OnPointerMove(PointerMoveEvent evt)
     {
+
+        //make target not draggable if there is no data assigned
         DragTarget(evt);
         
         evt.StopPropagation();
@@ -90,39 +91,13 @@ public class DragAndDropManipulator : PointerManipulator
         if (!m_isDragging) return;
 
         VisualElement closestSlot = FindClosestSlot(requireOverlap: true);
+        SnapToElement(target, target.parent);
 
-        if (closestSlot == null)
+        if (closestSlot != null)
         {
-            SnapToElement(target, target.parent);
+            m_onDroppedInContainer?.Invoke(target, closestSlot);
         }
-        else if (HasData(closestSlot))
-        {
-            ItemSO slotData = (ItemSO)target.dataSource;
-            ItemSO closestSlotData = (ItemSO)closestSlot.dataSource;
-
-            VisualElement slotParent = target.parent;
-            VisualElement closestSlotChild = closestSlot.Children().First();
-            SnapToElement(target, closestSlot);
-            SnapToElement(closestSlotChild, slotParent);
-
-            //swap slots
-        }
-        else if (!HasData(closestSlot))
-        {
-            SnapToElement(target, closestSlot);
-
-
-        }
-        //SnapToCenter(closestSlot);
         m_isDragging = false;
-
-        m_onDrop?.Invoke(target, closestSlot);
-
-    }
-
-    private bool HasData(VisualElement slot)
-    {
-        return slot.dataSource == null;
     }
 
     VisualElement FindClosestSlot(bool requireOverlap)
@@ -189,8 +164,7 @@ public class DragAndDropManipulator : PointerManipulator
 
         target.style.left = newLocal.x;
         target.style.top = newLocal.y;
-        parent.BringToFront();
-        parent.parent.BringToFront();
+        parent.parent.parent.BringToFront();
 
         if (!target.worldBound.Overlaps(m_slotsRoot.worldBound))
         {
@@ -201,7 +175,6 @@ public class DragAndDropManipulator : PointerManipulator
 
     void SnapToElement(VisualElement t, VisualElement element)
     {
-        m_onDrop?.Invoke(t, element);
         if (t.parent == null)
             return;
         Vector2 slotCenterWorld = element.worldBound.center;
