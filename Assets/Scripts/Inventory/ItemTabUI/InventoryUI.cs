@@ -20,8 +20,13 @@ public class InventoryUI : MonoBehaviour
     private static List<VisualElement> m_dragabbles = new List<VisualElement>();
     private static List<VisualElement> m_slots = new List<VisualElement>();
     private static Dictionary<InventoryItem, VisualElement> m_slotDictionary = new Dictionary<InventoryItem, VisualElement>();
+
+    //will be needed to keep differnet inventoryUIs in sync (e.g. hotbar vs menu)
     public event Action<VisualElement, VisualElement> InventoryUIManipulated;
-    public Inventory SourceInventory;
+    public event Action<InventoryItem> OnInventoryUpdatedThroughUI;
+    public event Action<ItemSO> OnItemDroppedOut;
+    public event Action<ItemSO> OnItemDraggedOut;
+
     private void Awake()
     {
         m_panelRenderer = GetComponent<PanelRenderer>();
@@ -64,7 +69,8 @@ public class InventoryUI : MonoBehaviour
             var manipulator = new DragAndDropManipulator(
                     element,
                     OnItemDroppedInContainer,
-                    OnItemDraggedOut,
+                    ItemDraggedOut,
+                    ItemDroppedOut,
                     k_slotContainerName,
                     k_slotclassName);
             element.AddManipulator(manipulator);
@@ -73,9 +79,21 @@ public class InventoryUI : MonoBehaviour
 
     }
 
-    private void OnItemDraggedOut(VisualElement element)
+    private void ItemDroppedOut(VisualElement element)
     {
-        //alert player
+        InventoryItem item = (InventoryItem)element.dataSource;
+        OnItemDroppedOut?.Invoke(item.ItemData);
+
+    }
+
+
+    private void ItemDraggedOut(VisualElement element)
+    {
+
+        //this is currently bound to nothing. Find a better way to cache the datasource from items that's independent of hierarchies
+        InventoryItem item = (InventoryItem)element.dataSource;
+
+        OnItemDraggedOut?.Invoke(item.ItemData);
     }
 
     //m_slots not set at this point. Change it later.
@@ -117,12 +135,12 @@ public class InventoryUI : MonoBehaviour
         Debug.Log("item dropped");
         InventoryUIManipulated?.Invoke(target, slot);
 
-        SwapSlots(target, slot);
+        SwapSlotContents(target, slot);
     }
 
 
     //swap logic in development
-    private void SwapSlots(VisualElement target, VisualElement slot)
+    private void SwapSlotContents(VisualElement target, VisualElement slot)
     {
 
         if (slot == null)

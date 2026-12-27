@@ -9,7 +9,8 @@ public class DragAndDropManipulator : PointerManipulator
 {
 
     readonly Action<VisualElement, VisualElement> m_onDroppedInContainer;
-    readonly Action<VisualElement> m_onDragOut;
+    readonly Action<VisualElement> m_onItemDraggedOut;
+    readonly Action<VisualElement> m_onItemDroppedOut;
 
     //query not working with members declared. Check up on why
     readonly string m_slotContainerName;
@@ -29,13 +30,15 @@ public class DragAndDropManipulator : PointerManipulator
         VisualElement target,
         Action<VisualElement, VisualElement> onDrop = null,
         Action<VisualElement> onDragOut = null,
+        Action<VisualElement> onDropOut = null,
         string slotContainerName = "slots-container",
         string slotClassName = "slot"
         )
     {
         this.target = target;
         m_onDroppedInContainer = onDrop;
-        m_onDragOut = onDragOut;
+        m_onItemDraggedOut = onDragOut;
+        m_onItemDroppedOut = onDropOut;
         m_slotContainerName = slotContainerName;
         m_slotClassName = slotClassName;
 
@@ -97,7 +100,11 @@ public class DragAndDropManipulator : PointerManipulator
         {
             m_onDroppedInContainer?.Invoke(target, closestSlot);
         }
-        m_isDragging = false;
+        else
+        {
+            m_onItemDroppedOut?.Invoke(target);
+        }
+            m_isDragging = false;
     }
 
     VisualElement FindClosestSlot(bool requireOverlap)
@@ -168,7 +175,7 @@ public class DragAndDropManipulator : PointerManipulator
 
         if (!target.worldBound.Overlaps(m_slotsRoot.worldBound))
         {
-            m_onDragOut?.Invoke(target);
+            m_onItemDraggedOut?.Invoke(target);
         }
     }
 

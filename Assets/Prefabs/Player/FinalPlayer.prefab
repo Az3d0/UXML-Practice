@@ -56,6 +56,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5145784921946985590}
+  - component: {fileID: 1465652732671132031}
   m_Layer: 0
   m_Name: ObjectPlacer
   m_TagString: Untagged
@@ -78,6 +79,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 79151454511224012}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1465652732671132031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2696177409656444195}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d82b3027aede2bd4d87542a5ed079fab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlacableObjectFactory
+  m_inventoryUI: {fileID: 5133022710570207205}
+  m_item: {fileID: 0}
 --- !u!1 &2988907069274009499
 GameObject:
   m_ObjectHideFlags: 0

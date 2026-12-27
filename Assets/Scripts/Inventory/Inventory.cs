@@ -29,10 +29,6 @@ public class Inventory : MonoBehaviour
         if (m_inventoryUI != null) m_inventoryUI.InventoryUIManipulated += OnInventoryUIManipulated;
     }
 
-    private void Start()
-    {
-        m_inventoryUI.SourceInventory = this;
-    }
     private void OnDisable()
     {
         if (m_inventoryUI != null) m_inventoryUI.InventoryUIManipulated -= OnInventoryUIManipulated;
