@@ -10,6 +10,7 @@ public class DragAndDropManipulator : PointerManipulator
 
     readonly Action<SlotVE<ItemSO>, SlotVE<ItemSO>> m_onDroppedInContainer;
     readonly Action<SlotVE<ItemSO>> m_onItemDraggedOut;
+    readonly Action<SlotVE<ItemSO>> m_onItemDraggedIn;
     readonly Action<SlotVE<ItemSO>> m_onItemDroppedOut;
 
     //query not working with members declared. Check up on why
@@ -28,16 +29,18 @@ public class DragAndDropManipulator : PointerManipulator
 
     public DragAndDropManipulator(
         VisualElement target,
-        Action<SlotVE<ItemSO>, SlotVE<ItemSO>> onDrop = null,
         Action<SlotVE<ItemSO>> onDragOut = null,
+        Action<SlotVE<ItemSO>> onDragIn= null,
+        Action<SlotVE<ItemSO>, SlotVE<ItemSO>> onDrop = null,
         Action<SlotVE<ItemSO>> onDropOut = null,
         string slotContainerName = "slots-container",
         string slotClassName = "slot"
         )
     {
         this.target = target;
-        m_onDroppedInContainer = onDrop;
         m_onItemDraggedOut = onDragOut;
+        m_onItemDraggedIn = onDragIn;
+        m_onDroppedInContainer = onDrop;
         m_onItemDroppedOut = onDropOut;
         m_slotContainerName = slotContainerName;
         m_slotClassName = slotClassName;
@@ -179,16 +182,17 @@ public class DragAndDropManipulator : PointerManipulator
         target.style.left = newLocal.x;
         target.style.top = newLocal.y;
 
+        SlotVE<ItemSO> targetSlotVE = new SlotVE<ItemSO>(content: target.GetFirstAncestorWithClass("slot-content"), slot: target.GetFirstAncestorWithClass("slot"));
 
         if (!target.worldBound.Overlaps(m_slotsRoot.worldBound))
         {
-            SlotVE<ItemSO> targetSlotVE = new SlotVE<ItemSO>(content: target.GetFirstAncestorWithClass("slot-content"), slot: target.GetFirstAncestorWithClass("slot"));
 
             target.visible = false;
             m_onItemDraggedOut?.Invoke(targetSlotVE);
         }
         else
         {
+            m_onItemDraggedIn?.Invoke(targetSlotVE);
             target.visible = true;
 
         }

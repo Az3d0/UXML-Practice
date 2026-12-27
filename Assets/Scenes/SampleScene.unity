@@ -874,52 +874,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1967392611
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1967392613}
-  - component: {fileID: 1967392612}
-  m_Layer: 0
-  m_Name: ObjectPlacerTest
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1967392612
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1967392611}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d82b3027aede2bd4d87542a5ed079fab, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlacableObjectFactory
-  m_inventoryUI: {fileID: 0}
-  m_item: {fileID: 11400000, guid: f098f9873c9089246ba9ad000cc1e8bd, type: 2}
---- !u!4 &1967392613
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1967392611}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5.078, y: 0.3534, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2123890773
 GameObject:
   m_ObjectHideFlags: 0
@@ -1081,8 +1035,8 @@ Transform:
   m_GameObject: {fileID: 2123890773}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.59, y: 0.19, z: 0}
-  m_LocalScale: {x: 2.9799, y: 2.9799, z: 2.9799}
+  m_LocalPosition: {x: -9.94, y: 1.16, z: 0}
+  m_LocalScale: {x: 6.6252112, y: 6.6252112, z: 6.6252112}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -1098,5 +1052,4 @@ SceneRoots:
   - {fileID: 38011576}
   - {fileID: 1483413844}
   - {fileID: 1248953234}
-  - {fileID: 1967392613}
   - {fileID: 2123890777}

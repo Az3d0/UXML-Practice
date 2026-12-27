@@ -27,6 +27,7 @@ public class InventoryUI : MonoBehaviour
     public event Action<InventoryItem> OnInventoryUpdatedThroughUI;
     public event Action<ItemSO> OnItemDroppedOut;
     public event Action<ItemSO> OnItemDraggedOut;
+    public event Action<ItemSO> OnItemDraggedIn;
 
     private void Awake()
     {
@@ -69,8 +70,9 @@ public class InventoryUI : MonoBehaviour
         {
             var manipulator = new DragAndDropManipulator(
                     element,
-                    OnItemDroppedInContainer,
                     ItemDraggedOut,
+                    ItemDraggedIn,
+                    ItemDroppedInContainer,
                     ItemDroppedOut,
                     k_slotContainerName,
                     k_slotclassName);
@@ -78,6 +80,11 @@ public class InventoryUI : MonoBehaviour
         }
         m_isReady = true;
 
+    }
+
+    private void ItemDraggedIn(SlotVE<ItemSO> element)
+    {
+        OnItemDraggedIn?.Invoke(element.Data);
     }
 
     private void ItemDroppedOut(SlotVE<ItemSO> element)
@@ -127,7 +134,7 @@ public class InventoryUI : MonoBehaviour
         target.style.height = itemSize.y;
     }
 
-    void OnItemDroppedInContainer(SlotVE<ItemSO> target, SlotVE<ItemSO> slot)
+    void ItemDroppedInContainer(SlotVE<ItemSO> target, SlotVE<ItemSO> slot)
     {
         //InventoryUIManipulated?.Invoke(target, slot);
 
@@ -166,18 +173,22 @@ public class InventoryUI : MonoBehaviour
         Label stack = slotContent.Query<Label>(className: "item-stack-label");
         VisualElement draggable = slotContent.Query<VisualElement>(className: "draggable");
 
-        if (!m_slotDictionary.ContainsKey(data))
+        if(data != null)
         {
-            Debug.Log("adding new item to slot dictionary");
-            m_slotDictionary.Add(data, slot);
-        }
-        else
-        {
-            Debug.Log("swapping slot in dictionary");
+            if (!m_slotDictionary.ContainsKey(data))
+            {
+                Debug.Log("adding new item to slot dictionary");
+                m_slotDictionary.Add(data, slot);
+            }
+            else
+            {
+                Debug.Log("swapping slot in dictionary");
 
-            m_slotDictionary.TryGetValue(data, out VisualElement s);
-            s = slot;
+                m_slotDictionary.TryGetValue(data, out VisualElement s);
+                s = slot;
+            }
         }
+
 
         //stacksize has to be bound in editor
         var binding = new DataBinding
@@ -195,8 +206,10 @@ public class InventoryUI : MonoBehaviour
         }
     }
 
+    //Unity does not reset bound data to null when the data source is set to null, so this needs to be done manually
     private void SetSlotEmpty(VisualElement slot)
     {
+        //set bindings dirty? Find all bound properties and set them null
         Debug.Log("setting Slot Empty");
     }
 

@@ -1,8 +1,9 @@
+using System;
 using UnityEditor;
 using UnityEngine;
 using static UnityEditor.PlayerSettings;
 
-public class PlacableObjectFactory : MonoBehaviour
+public class ItemObjectPlacer : MonoBehaviour
 {
 
     [SerializeField] private InventoryUI m_inventoryUI;
@@ -14,7 +15,14 @@ public class PlacableObjectFactory : MonoBehaviour
     {
         m_inventoryUI.OnItemDraggedOut += CreateIndicatorObject;
         m_inventoryUI.OnItemDroppedOut += CreatePlacedObject;
+        m_inventoryUI.OnItemDraggedIn += DestroyIndicatorObject;
     }
+
+    private void DestroyIndicatorObject(ItemSO sO)
+    {
+        DestroyImmediate(m_indicatorGO, true);
+    }
+
     private void Update()
     {
         m_pointerPosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
@@ -37,10 +45,11 @@ public class PlacableObjectFactory : MonoBehaviour
 
     void CreatePlacedObject(ItemSO data)
     {
-        if (m_indicatorGO.GetComponent<IndicatorObject>().PlacableState == PlaceState.unable)
-            return;
-        GameObject prefab = data.PlacablePrefab;
-        var instance = Instantiate(prefab, m_pointerPosition, Quaternion.identity);
+        if (m_indicatorGO.GetComponent<IndicatorObject>().PlacableState == PlaceState.placable)
+        {
+            GameObject prefab = data.PlacablePrefab;
+            var instance = Instantiate(prefab, m_pointerPosition, Quaternion.identity);
+        }
 
         if (!m_indicatorGO)
             return;
