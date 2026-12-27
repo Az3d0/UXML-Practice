@@ -8,9 +8,9 @@ using UnityEngine.UIElements;
 public class DragAndDropManipulator : PointerManipulator
 {
 
-    readonly Action<VisualElement, VisualElement> m_onDroppedInContainer;
-    readonly Action<VisualElement> m_onItemDraggedOut;
-    readonly Action<VisualElement> m_onItemDroppedOut;
+    readonly Action<SlotVE<ItemSO>, SlotVE<ItemSO>> m_onDroppedInContainer;
+    readonly Action<SlotVE<ItemSO>> m_onItemDraggedOut;
+    readonly Action<SlotVE<ItemSO>> m_onItemDroppedOut;
 
     //query not working with members declared. Check up on why
     readonly string m_slotContainerName;
@@ -28,9 +28,9 @@ public class DragAndDropManipulator : PointerManipulator
 
     public DragAndDropManipulator(
         VisualElement target,
-        Action<VisualElement, VisualElement> onDrop = null,
-        Action<VisualElement> onDragOut = null,
-        Action<VisualElement> onDropOut = null,
+        Action<SlotVE<ItemSO>, SlotVE<ItemSO>> onDrop = null,
+        Action<SlotVE<ItemSO>> onDragOut = null,
+        Action<SlotVE<ItemSO>> onDropOut = null,
         string slotContainerName = "slots-container",
         string slotClassName = "slot"
         )
@@ -96,15 +96,20 @@ public class DragAndDropManipulator : PointerManipulator
         VisualElement closestSlot = FindClosestSlot(requireOverlap: true);
         SnapToElement(target, target.parent);
 
+        SlotVE<ItemSO> targetSlotVE = new SlotVE<ItemSO>(content: target.GetFirstAncestorWithClass("slot-content"), slot: target.GetFirstAncestorWithClass("slot"));
+
         if (closestSlot != null)
         {
-            m_onDroppedInContainer?.Invoke(target, closestSlot);
+            SlotVE<ItemSO> closestSlotVE = new SlotVE<ItemSO>(content: closestSlot.Query<VisualElement>("slot-content"), slot: closestSlot);
+
+            m_onDroppedInContainer?.Invoke(targetSlotVE, closestSlotVE);
         }
         else
         {
-            m_onItemDroppedOut?.Invoke(target);
+            m_onItemDroppedOut?.Invoke(targetSlotVE);
         }
-            m_isDragging = false;
+        target.visible = true;
+        m_isDragging = false;
     }
 
     VisualElement FindClosestSlot(bool requireOverlap)
@@ -149,6 +154,9 @@ public class DragAndDropManipulator : PointerManipulator
         m_pointerStartPanel = evt.position;
         m_elementStartWorld = target.worldBound.position;
 
+        VisualElement rootSlot = target.GetFirstAncestorWithClass("slot");
+        rootSlot.BringToFront();
+
         target.CapturePointer(evt.pointerId);
 
     }
@@ -159,7 +167,6 @@ public class DragAndDropManipulator : PointerManipulator
 
 
         VisualElement parent = target.parent;
-
         if (parent == null) return;
 
         Vector2 pointerCurrent = (Vector2)evt.position;
@@ -171,11 +178,19 @@ public class DragAndDropManipulator : PointerManipulator
 
         target.style.left = newLocal.x;
         target.style.top = newLocal.y;
-        parent.parent.parent.BringToFront();
+
 
         if (!target.worldBound.Overlaps(m_slotsRoot.worldBound))
         {
-            m_onItemDraggedOut?.Invoke(target);
+            SlotVE<ItemSO> targetSlotVE = new SlotVE<ItemSO>(content: target.GetFirstAncestorWithClass("slot-content"), slot: target.GetFirstAncestorWithClass("slot"));
+
+            target.visible = false;
+            m_onItemDraggedOut?.Invoke(targetSlotVE);
+        }
+        else
+        {
+            target.visible = true;
+
         }
     }
 

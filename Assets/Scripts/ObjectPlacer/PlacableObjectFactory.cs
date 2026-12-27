@@ -7,7 +7,7 @@ public class PlacableObjectFactory : MonoBehaviour
 
     [SerializeField] private InventoryUI m_inventoryUI;
     [SerializeField] private ItemSO m_item;
-    private GameObject m_indicatorObj;
+    private GameObject m_indicatorGO;
     private Vector2 m_pointerPosition;
 
     private void OnEnable()
@@ -19,28 +19,33 @@ public class PlacableObjectFactory : MonoBehaviour
     {
         m_pointerPosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
 
-        if (!m_indicatorObj)
+        if (!m_indicatorGO)
             return;
-        DragObject(m_indicatorObj.gameObject, m_pointerPosition);
+        DragObject(m_indicatorGO, m_pointerPosition);
 
     }
     void CreateIndicatorObject(ItemSO data)
     {
-        GameObject prefab = data.IndicatorPrefab;
-        if (prefab.TryGetComponent(out IndicatorObject obj))
+        if (m_indicatorGO)
+            return;
+        GameObject go = data.IndicatorPrefab;
+        if (go.TryGetComponent(out IndicatorObject obj))
         {
-            var instance = Instantiate(prefab, m_pointerPosition, Quaternion.identity);
+            m_indicatorGO = Instantiate(go, m_pointerPosition, Quaternion.identity);
         }
     }
 
     void CreatePlacedObject(ItemSO data)
     {
+        if (m_indicatorGO.GetComponent<IndicatorObject>().PlacableState == PlaceState.unable)
+            return;
         GameObject prefab = data.PlacablePrefab;
         var instance = Instantiate(prefab, m_pointerPosition, Quaternion.identity);
 
-        if (!m_indicatorObj)
+        if (!m_indicatorGO)
             return;
-        DestroyImmediate(m_indicatorObj, true);
+        DestroyImmediate(m_indicatorGO, true);
+        m_indicatorGO = null;
 
     }
     void DragObject(GameObject go, Vector3 position)

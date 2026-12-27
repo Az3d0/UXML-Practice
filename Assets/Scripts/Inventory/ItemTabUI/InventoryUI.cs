@@ -4,6 +4,7 @@ using Unity.Properties;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
+using static UnityEngine.Audio.ProcessorInstance.AvailableData;
 
 [RequireComponent(typeof(PanelRenderer))]
 public class InventoryUI : MonoBehaviour
@@ -19,7 +20,7 @@ public class InventoryUI : MonoBehaviour
     private bool m_isReady = false;
     private static List<VisualElement> m_dragabbles = new List<VisualElement>();
     private static List<VisualElement> m_slots = new List<VisualElement>();
-    private static Dictionary<InventoryItem, VisualElement> m_slotDictionary = new Dictionary<InventoryItem, VisualElement>();
+    private static Dictionary<ItemSO, VisualElement> m_slotDictionary = new Dictionary<ItemSO, VisualElement>();
 
     //will be needed to keep differnet inventoryUIs in sync (e.g. hotbar vs menu)
     public event Action<VisualElement, VisualElement> InventoryUIManipulated;
@@ -79,21 +80,17 @@ public class InventoryUI : MonoBehaviour
 
     }
 
-    private void ItemDroppedOut(VisualElement element)
+    private void ItemDroppedOut(SlotVE<ItemSO> element)
     {
-        InventoryItem item = (InventoryItem)element.dataSource;
-        OnItemDroppedOut?.Invoke(item.ItemData);
-
+        OnItemDroppedOut?.Invoke(element.Data);
     }
 
 
-    private void ItemDraggedOut(VisualElement element)
+    private void ItemDraggedOut(SlotVE<ItemSO> element)
     {
 
         //this is currently bound to nothing. Find a better way to cache the datasource from items that's independent of hierarchies
-        InventoryItem item = (InventoryItem)element.dataSource;
-
-        OnItemDraggedOut?.Invoke(item.ItemData);
+        OnItemDraggedOut?.Invoke(element.Data);
     }
 
     //m_slots not set at this point. Change it later.
@@ -130,83 +127,79 @@ public class InventoryUI : MonoBehaviour
         target.style.height = itemSize.y;
     }
 
-    void OnItemDroppedInContainer(VisualElement target, VisualElement slot)
+    void OnItemDroppedInContainer(SlotVE<ItemSO> target, SlotVE<ItemSO> slot)
     {
-        Debug.Log("item dropped");
-        InventoryUIManipulated?.Invoke(target, slot);
+        //InventoryUIManipulated?.Invoke(target, slot);
 
         SwapSlotContents(target, slot);
     }
 
 
     //swap logic in development
-    private void SwapSlotContents(VisualElement target, VisualElement slot)
+    private void SwapSlotContents(SlotVE<ItemSO> targetSlot, SlotVE<ItemSO> newSlot)
     {
 
-        if (slot == null)
-            return;
         //is there a better way to get slot-container from target?
-        VisualElement targetSlotContent = target.parent.parent;
-        VisualElement newSlotContent = slot.Query<VisualElement>(className: "slot-content");
+        VisualElement targetSlotContent = targetSlot.Content;
+        VisualElement newSlotContent = newSlot.Content;
 
-        InventoryItem targetItem = null;
 
-        if (targetSlotContent.dataSource != null)
-        {
-            targetItem = (InventoryItem)targetSlotContent.dataSource;
-        }
-
-        InventoryItem slotItem = null;
-        if (newSlotContent.dataSource != null)
-        {
-            slotItem = (InventoryItem)newSlotContent.dataSource;
-        }
-
-        SetSlot(targetItem, newSlotContent);
-        SetSlot(slotItem, targetSlotContent);
+        SetSlot(targetSlot.Data, newSlot.Slot);
+        SetSlot(newSlot.Data, targetSlot.Slot);
     }
 
     public void InventoryDataUpdated(InventoryItem item)
     {
         Debug.Log($"updating inventory: {item}");
-        if (!m_slotDictionary.TryGetValue(item, out VisualElement slot))
+        if (!m_slotDictionary.TryGetValue(item.ItemData, out VisualElement slot))
         {
-            SetSlot(item, FindEmptySlot(m_slots));
+            SetSlot(item.ItemData, FindEmptySlot(m_slots));
         }
     }
 
-    private void SetSlot(InventoryItem item, VisualElement slot)
+    private void SetSlot(ItemSO data, VisualElement slot)
     {
 
         VisualElement slotContent = slot.Query<VisualElement>(className: "slot-content");
-        slotContent.dataSource = item;
+        slotContent.dataSource = data;
 
         Label stack = slotContent.Query<Label>(className: "item-stack-label");
         VisualElement draggable = slotContent.Query<VisualElement>(className: "draggable");
 
-        if (!m_slotDictionary.ContainsKey(item))
+        if (!m_slotDictionary.ContainsKey(data))
         {
             Debug.Log("adding new item to slot dictionary");
-            m_slotDictionary.Add(item, slot);
+            m_slotDictionary.Add(data, slot);
         }
         else
         {
             Debug.Log("swapping slot in dictionary");
 
-            m_slotDictionary.TryGetValue(item, out VisualElement s);
+            m_slotDictionary.TryGetValue(data, out VisualElement s);
             s = slot;
         }
 
         //stacksize has to be bound in editor
         var binding = new DataBinding
         {
-            dataSource = item,
-            dataSourcePath = PropertyPath.FromName(nameof(item.StackSizeString)),
+            dataSource = data,
+            dataSourcePath = PropertyPath.FromName(nameof(data)),
             bindingMode = BindingMode.ToTarget
         };
-        stack.dataSource = item;
-        stack?.SetBinding("text", binding);
+        stack.dataSource = data;
+        //stack?.SetBinding("text", binding);
+
+        if(data == null)
+        {
+            SetSlotEmpty(slot);
+        }
     }
+
+    private void SetSlotEmpty(VisualElement slot)
+    {
+        Debug.Log("setting Slot Empty");
+    }
+
     private void UpdateStackAtSlot(InventoryItem item, VisualElement slot)
     {
         Label stack = slot.Query<Label>(className: "item-stack-label");
